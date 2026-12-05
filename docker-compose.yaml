@@ -1,0 +1,23 @@
+services:
+  web:
+    image: nginx:alpine
+    ports:
+      - 8090:80
+    volumes:
+      - web-data:/usr/share/nginx/html
+      - /opt/stack/data:/data
+      - data:/data2
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - --spider
+        - http://localhost/
+      interval: 30s
+  ticker:
+    image: busybox
+    command: sh -c 'while true; do echo "tick $(date)"; sleep 5; done'
+volumes:
+  web-data: null
+  data: {}
