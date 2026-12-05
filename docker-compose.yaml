@@ -2,11 +2,10 @@ services:
   web:
     image: nginx:alpine
     ports:
-      - 8090:80
+      - 8091:80
     volumes:
       - web-data:/usr/share/nginx/html
       - /opt/stack/data:/data
-      - data:/data2
     healthcheck:
       test:
         - CMD
