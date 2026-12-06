@@ -21,6 +21,10 @@ services:
     image: redis:alpine
     volumes:
       - data:/data
+  whoami:
+    image: traefik/whoami
+    ports:
+      - "8092:80"
 volumes:
   web-data: null
   data: {}
