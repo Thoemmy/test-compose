@@ -25,6 +25,11 @@ services:
     image: traefik/whoami
     ports:
       - "8092:80"
+  mock-api:
+    image: wiremock/wiremock:latest
+    ports:
+      - "8093:8080"
+    command: --verbose
 volumes:
   web-data: null
   data: {}
