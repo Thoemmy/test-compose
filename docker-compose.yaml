@@ -17,6 +17,10 @@ services:
   ticker:
     image: busybox
     command: sh -c 'while true; do echo "tick $(date)"; sleep 5; done'
+  cache:
+    image: redis:alpine
+    volumes:
+      - data:/data
 volumes:
   web-data: null
   data: {}
